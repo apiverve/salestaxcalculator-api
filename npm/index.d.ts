@@ -25,15 +25,18 @@ declare module '@apiverve/salestaxcalculator' {
 
 
   interface SalesTaxCalculatorData {
-      amount:         number | null;
-      taxRate:        number | null;
-      taxRatePercent: number | null;
-      taxAmount:      number | null;
-      totalAmount:    number | null;
-      zip:            null | string;
-      state:          null | string;
-      region:         null | string;
-      breakdown:      Breakdown;
+      amount:                number | null;
+      taxRate:               number | null;
+      taxRatePercent:        number | null;
+      taxAmount:             number | null;
+      totalAmount:           number | null;
+      zip:                   null | string;
+      state:                 null | string;
+      region:                null | string;
+      breakdown:             Breakdown;
+      zipSpansMultipleRates: null;
+      alternateRates:        null;
+      upcomingChange:        null;
   }
   
   interface Breakdown {
