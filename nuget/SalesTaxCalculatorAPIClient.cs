@@ -68,8 +68,8 @@ namespace APIVerve.API.SalesTaxCalculator
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
             { "amount", new ValidationRule { Type = "number", Required = true, Min = 0, Max = 1000000000000 } },
-            { "zip", new ValidationRule { Type = "string", Required = false, MinLength = 5, MaxLength = 10 } },
-            { "state", new ValidationRule { Type = "string", Required = false, MinLength = 2, MaxLength = 2 } }
+            { "zip", new ValidationRule { Type = "string", Required = false, MinLength = 3, MaxLength = 10 } },
+            { "state", new ValidationRule { Type = "string", Required = false, MinLength = 2, MaxLength = 30 } }
         };
 
         /// <summary>Format validation patterns</summary>
