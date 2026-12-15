@@ -65,6 +65,9 @@ class SalestaxcalculatorData {
   String? state;
   String? region;
   SalestaxcalculatorDataBreakdown? breakdown;
+  dynamic zipSpansMultipleRates;
+  dynamic alternateRates;
+  dynamic upcomingChange;
 
   SalestaxcalculatorData({
     this.amount,
@@ -76,6 +79,9 @@ class SalestaxcalculatorData {
     this.state,
     this.region,
     this.breakdown,
+    this.zipSpansMultipleRates,
+    this.alternateRates,
+    this.upcomingChange,
   });
 
   factory SalestaxcalculatorData.fromJson(Map<String, dynamic> json) => SalestaxcalculatorData(
@@ -88,6 +94,9 @@ class SalestaxcalculatorData {
       state: json['state'],
       region: json['region'],
       breakdown: json['breakdown'] != null ? SalestaxcalculatorDataBreakdown.fromJson(json['breakdown']) : null,
+      zipSpansMultipleRates: json['zipSpansMultipleRates'],
+      alternateRates: json['alternateRates'],
+      upcomingChange: json['upcomingChange'],
     );
 }
 

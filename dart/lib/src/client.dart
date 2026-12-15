@@ -50,8 +50,8 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [amount] (required) - Purchase amount to calculate tax on (0 to 1,000,000,000,000) [min: 0, max: 1000000000000]
-/// * [zip] - Valid US 5-digit ZIP code (required unless state is given). ZIP+4 (64082-1234) is accepted and priced at its 5-digit ZIP. If both zip and state are given, zip wins and state is ignored [minLength: 5, maxLength: 10]
-/// * [state] - 2-letter US state code (e.g., CA, NY, TX); used when zip is not given, state rate only [minLength: 2, maxLength: 2]
+/// * [zip] - Valid US 5-digit ZIP code (required unless state is given). ZIP+4 (64082-1234) is accepted and priced at its 5-digit ZIP, and a ZIP that lost its leading zero (2108) is read as 02108. If both zip and state are given, zip wins and state is ignored [minLength: 3, maxLength: 10]
+/// * [state] - 2-letter US state code (e.g., CA, NY, TX) or the full state name (e.g., New York); used when zip is not given, state rate only [minLength: 2, maxLength: 30]
 class SalestaxcalculatorClient {
   final String apiKey;
   final String baseUrl;
@@ -60,8 +60,8 @@ class SalestaxcalculatorClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'amount': ValidationRule(type: 'number', required: true, min: 0, max: 1000000000000),
-    'zip': ValidationRule(type: 'string', required: false, minLength: 5, maxLength: 10),
-    'state': ValidationRule(type: 'string', required: false, minLength: 2, maxLength: 2),
+    'zip': ValidationRule(type: 'string', required: false, minLength: 3, maxLength: 10),
+    'state': ValidationRule(type: 'string', required: false, minLength: 2, maxLength: 30),
   };
 
   SalestaxcalculatorClient(this.apiKey, {

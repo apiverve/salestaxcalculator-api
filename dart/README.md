@@ -1,6 +1,6 @@
 # Sales Tax Calculator API - Dart/Flutter Client
 
-Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district.
+Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district, price the order at the other rates inside a ZIP that crosses tax lines, and show the tax at the next announced rate.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_salestaxcalculator.svg)](https://pub.dev/packages/apiverve_salestaxcalculator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_salestaxcalculator: ^1.2.7
+  apiverve_salestaxcalculator: ^1.2.8
 ```
 
 Then run:
@@ -61,7 +61,7 @@ void main() async {
     "totalAmount": 110.25,
     "zip": "90210",
     "state": "CA",
-    "region": "WEST HOLLYWOOD TOURISM IMPROVEMENT DISTRICT",
+    "region": "BEVERLY HILLS",
     "breakdown": {
       "stateRate": 0.06,
       "countyRate": 0.0025,
@@ -71,7 +71,10 @@ void main() async {
       "countyTax": 0.25,
       "cityTax": 0.75,
       "specialTax": 3.25
-    }
+    },
+    "zipSpansMultipleRates": null,
+    "alternateRates": null,
+    "upcomingChange": null
   }
 }
 ```
