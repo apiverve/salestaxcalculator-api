@@ -1,6 +1,6 @@
 # [Sales Tax Calculator API](https://apiverve.com/marketplace/salestaxcalculator?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district.
+Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district, price the order at the other rates inside a ZIP that crosses tax lines, and show the tax at the next announced rate.
 
 The Sales Tax Calculator API provides a simple, reliable way to integrate sales tax calculator functionality into your applications. Built for developers who need production-ready sales tax calculator capabilities without the complexity of building from scratch.
 
@@ -220,7 +220,7 @@ A real response from the Sales Tax Calculator API:
     "totalAmount": 110.25,
     "zip": "90210",
     "state": "CA",
-    "region": "WEST HOLLYWOOD TOURISM IMPROVEMENT DISTRICT",
+    "region": "BEVERLY HILLS",
     "breakdown": {
       "stateRate": 0.06,
       "countyRate": 0.0025,
@@ -230,7 +230,10 @@ A real response from the Sales Tax Calculator API:
       "countyTax": 0.25,
       "cityTax": 0.75,
       "specialTax": 3.25
-    }
+    },
+    "zipSpansMultipleRates": null,
+    "alternateRates": null,
+    "upcomingChange": null
   }
 }
 ```
