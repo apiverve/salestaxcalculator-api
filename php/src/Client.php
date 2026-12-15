@@ -35,8 +35,8 @@ class Client
      */
     private const VALIDATION_RULES = [
         'amount' => ['type' => 'number', 'required' => true, 'min' => 0, 'max' => 1000000000000],
-        'zip' => ['type' => 'string', 'required' => false, 'minLength' => 5, 'maxLength' => 10],
-        'state' => ['type' => 'string', 'required' => false, 'minLength' => 2, 'maxLength' => 2]
+        'zip' => ['type' => 'string', 'required' => false, 'minLength' => 3, 'maxLength' => 10],
+        'state' => ['type' => 'string', 'required' => false, 'minLength' => 2, 'maxLength' => 30]
     ];
 
     /**

@@ -1,6 +1,6 @@
 # Sales Tax Calculator API - PHP Package
 
-Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district.
+Sales Tax Calculator is a US sales tax calculation API: send an order amount with a ZIP code or state and get the combined rate, the tax amount and the order total back as JSON. Paid plans split both the rate and the tax amount by state, county, city and special district, price the order at the other rates inside a ZIP that crosses tax lines, and show the tax at the next announced rate.
 
 ## Installation
 
@@ -80,7 +80,7 @@ $client = new Client(
     "totalAmount": 110.25,
     "zip": "90210",
     "state": "CA",
-    "region": "WEST HOLLYWOOD TOURISM IMPROVEMENT DISTRICT",
+    "region": "BEVERLY HILLS",
     "breakdown": {
       "stateRate": 0.06,
       "countyRate": 0.0025,
@@ -90,7 +90,10 @@ $client = new Client(
       "countyTax": 0.25,
       "cityTax": 0.75,
       "specialTax": 3.25
-    }
+    },
+    "zipSpansMultipleRates": null,
+    "alternateRates": null,
+    "upcomingChange": null
   }
 }
 ```
