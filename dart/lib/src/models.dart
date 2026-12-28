@@ -65,6 +65,7 @@ class SalestaxcalculatorData {
   String? state;
   String? region;
   SalestaxcalculatorDataBreakdown? breakdown;
+  bool? isZipEstimate;
   dynamic zipSpansMultipleRates;
   dynamic alternateRates;
   dynamic upcomingChange;
@@ -79,6 +80,7 @@ class SalestaxcalculatorData {
     this.state,
     this.region,
     this.breakdown,
+    this.isZipEstimate,
     this.zipSpansMultipleRates,
     this.alternateRates,
     this.upcomingChange,
@@ -94,6 +96,7 @@ class SalestaxcalculatorData {
       state: json['state'],
       region: json['region'],
       breakdown: json['breakdown'] != null ? SalestaxcalculatorDataBreakdown.fromJson(json['breakdown']) : null,
+      isZipEstimate: json['isZipEstimate'],
       zipSpansMultipleRates: json['zipSpansMultipleRates'],
       alternateRates: json['alternateRates'],
       upcomingChange: json['upcomingChange'],

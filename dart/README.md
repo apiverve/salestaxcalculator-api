@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_salestaxcalculator: ^1.2.8
+  apiverve_salestaxcalculator: ^1.2.9
 ```
 
 Then run:
@@ -72,6 +72,7 @@ void main() async {
       "cityTax": 0.75,
       "specialTax": 3.25
     },
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null
