@@ -402,6 +402,7 @@ using (var apiClient = new SalesTaxCalculatorAPIClient("[YOUR_API_KEY]"))
       "cityTax": 0.75,
       "specialTax": 3.25
     },
+    "isZipEstimate": true,
     "zipSpansMultipleRates": null,
     "alternateRates": null,
     "upcomingChange": null

@@ -59,6 +59,9 @@ namespace APIVerve.API.SalesTaxCalculator
         [JsonProperty("breakdown")]
         public Breakdown Breakdown { get; set; }
 
+        [JsonProperty("isZipEstimate")]
+        public bool? IsZipEstimate { get; set; }
+
         [JsonProperty("zipSpansMultipleRates")]
         public object ZipSpansMultipleRates { get; set; }
 
