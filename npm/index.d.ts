@@ -34,6 +34,7 @@ declare module '@apiverve/salestaxcalculator' {
       state:                 null | string;
       region:                null | string;
       breakdown:             Breakdown;
+      isZipEstimate:         boolean | null;
       zipSpansMultipleRates: null;
       alternateRates:        null;
       upcomingChange:        null;
